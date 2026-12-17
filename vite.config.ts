@@ -61,6 +61,8 @@ export default defineConfig(({ command }) => ({
       name: 'KoastUI',
       formats: ['es', 'umd'],
       fileName: (format) => `index.${format}.js`,
+      // Vite 6 부터 라이브러리 모드 CSS 파일명이 패키지 이름(ui.css)을 따르므로 기존 style.css 를 유지합니다.
+      cssFileName: 'style',
     },
     outDir: resolve(__dirname, 'dist'),
     rollupOptions: {

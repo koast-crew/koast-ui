@@ -56,7 +56,7 @@ const meta: Meta<typeof MapLegend> = {
     },
     legendType: {
       control: 'select',
-      options: ['bar', 'circle'],
+      options: ['bar', 'circle', 'marine'],
       description: '범례 표시 타입입니다.',
       defaultValue: 'bar',
       onChange: (value: string) => {
@@ -142,6 +142,28 @@ export const BarLegend: Story = {
     legendData: sampleLegendData,
     excludeButtonIds: [''],
     legendType: 'bar',
+    onClose: () => {},
+  },
+};
+
+/**
+ * KOAST 해양기상 공통 범례 예시입니다. 색과 구간은 scale 이 정합니다.
+ */
+export const MarineLegend: Story = {
+  args: {
+    open: true,
+    selectedLayerId: 'hs',
+    toolbarButtons: [
+      { id: 'hs', label: '유의파고' },
+      { id: 'wind', label: '풍속' },
+      { id: 'sst', label: '해수면온도' },
+    ],
+    legendData: {
+      hs: { scale: 'waveHeight', description: '풍랑특보 기준 3m·5m 반영' },
+      wind: { scale: 'windSpeed' },
+      sst: { scale: 'seaSurfaceTemperature' },
+    },
+    legendType: 'marine',
     onClose: () => {},
   },
 };

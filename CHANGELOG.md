@@ -5,6 +5,7 @@
 ### Added
 
 - `Legend` 추가. KOAST 해양기상 공통 범례(유의파고 · 풍속 · 해수면온도)를 가로·세로, default·compact, card·bare, stepped·continuous 로 그립니다. 색과 구간은 `scale` 이 정하며 소비자가 지정할 수 없습니다. 경계값 숫자는 색 구간의 경계에 놓입니다
+- `MapLegend` 에 `legendType="marine"` 추가. 레이어마다 `{ scale: 'waveHeight' }` 처럼 데이터 종류만 넘기면 `Legend` 로 그립니다. 기존 `bar` · `circle` 은 그대로입니다
 
 ## [1.1.0] - 2026-09-29
 

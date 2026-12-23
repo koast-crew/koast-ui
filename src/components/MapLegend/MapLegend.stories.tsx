@@ -56,7 +56,7 @@ const meta: Meta<typeof MapLegend> = {
     },
     legendType: {
       control: 'select',
-      options: ['bar', 'circle'],
+      options: ['bar', 'circle', 'marine'],
       description: '범례 표시 타입입니다.',
       defaultValue: 'bar',
       onChange: (value: string) => {

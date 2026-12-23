@@ -3,7 +3,9 @@ import {
   MapLegendProps,
   BarLegendData,
   CircleLegendData,
+  MarineLegendData,
 } from './MapLegend.types';
+import Legend from '../Legend';
 import {
   getLegendContainerStyles,
   getLegendButtonStyles,
@@ -81,9 +83,9 @@ const LegendItems = ({ legendItems }: { legendItems: CircleLegendData[] }) => {
  *
  * @param {ToolbarButton[]} props.toolbarButtons - 레이어 선택 버튼 목록 : ToolbarButton[]
  * @param {string} props.selectedLayerId - 현재 선택된 레이어 id : string
- * @param {Record<string, BarLegendData | CircleLegendData[]>} props.legendData - 레이어 id 를 키로 하는 범례 데이터 : Record
+ * @param {Record<string, BarLegendData | CircleLegendData[] | MarineLegendData>} props.legendData - 레이어 id 를 키로 하는 범례 데이터 : Record
  * @param {(id: string) => void} [props.onLayerSelect] - 레이어를 고를 때 : (id) => void
- * @param {'bar' | 'circle'} [props.legendType='bar'] - 범례 표시 방식 : 'bar' | 'circle'
+ * @param {'bar' | 'circle' | 'marine'} [props.legendType='bar'] - 범례 표시 방식 : 'bar' | 'circle' | 'marine'
  * @param {boolean} [props.open=true] - 범례 표시 여부 : boolean
  * @param {() => void} [props.onClose] - 닫기 버튼 클릭 핸들러 : () => void
  * @param {string} [props.title] - 범례 제목 : string
@@ -97,6 +99,14 @@ const LegendItems = ({ legendItems }: { legendItems: CircleLegendData[] }) => {
  *   onLayerSelect={setLayerId}
  *   toolbarButtons={[{ id: 'sst', label: '수온', icon: <Thermometer /> }]}
  *   legendData={{ sst: { colors: ['#2563eb', '#ef4444'], values: ['0', '30'] } }}
+ * />
+ *
+ * // 해양기상 공통 범례 (색·구간은 scale 이 정함)
+ * <MapLegend
+ *   legendType="marine"
+ *   selectedLayerId="hs"
+ *   toolbarButtons={[{ id: 'hs', label: '유의파고' }]}
+ *   legendData={{ hs: { scale: 'waveHeight' } }}
  * />
  *
  * // 분류값 범례
@@ -143,6 +153,23 @@ export const MapLegend = (props: MapLegendProps) => {
     } else if (legendType === 'circle' && Array.isArray(currentLegendData)) {
       return (
         <LegendItems legendItems={currentLegendData as CircleLegendData[]} />
+      );
+    }
+
+    if (
+      legendType === 'marine'
+      && 'scale' in currentLegendData
+    ) {
+      const marine = currentLegendData as MarineLegendData;
+      return (
+        <Legend
+          scale={marine.scale}
+          scaleType={marine.scaleType}
+          size={marine.size ?? 'compact'}
+          description={marine.description}
+          surface={'bare'}
+          showTitle={false}
+        />
       );
     }
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import type { LegendScaleName, LegendScaleType, LegendSize } from '../Legend/Legend.types';
 
 /**
  * 바 형태 범례에 표시될 데이터 형식을 정의합니다.
@@ -43,9 +44,37 @@ export interface CircleLegendData {
 }
 
 /**
+ * KOAST 해양기상 공통 범례(`Legend`)로 그릴 레이어의 데이터 형식입니다.
+ * 색과 구간은 scale 프리셋이 정하므로 색을 넘기지 않습니다.
+ */
+export interface MarineLegendData {
+  /**
+   * 표시할 해양기상 범례 종류입니다.
+   */
+  scale: LegendScaleName;
+
+  /**
+   * 색 표현 방식입니다.
+   * @default 'stepped'
+   */
+  scaleType?: LegendScaleType;
+
+  /**
+   * 범례 크기입니다. 지도 위 패널이라 기본은 compact 입니다.
+   * @default 'compact'
+   */
+  size?: LegendSize;
+
+  /**
+   * 색 막대 아래에 놓일 보조 설명입니다.
+   */
+  description?: string;
+}
+
+/**
  * 범례 표시 타입을 정의합니다.
  */
-export type LegendType = 'bar' | 'circle';
+export type LegendType = 'bar' | 'circle' | 'marine';
 
 /**
  * 툴바 버튼 항목을 정의합니다.
@@ -101,7 +130,7 @@ export interface MapLegendProps {
    * 범례 데이터를 포함하는 객체입니다.
    * 키는 레이어 ID와 일치해야 합니다.
    */
-  legendData: Record<string, BarLegendData | CircleLegendData[]>;
+  legendData: Record<string, BarLegendData | CircleLegendData[] | MarineLegendData>;
 
   /**
    * 범례 컨테이너에 추가할 CSS 클래스명입니다.
@@ -125,6 +154,7 @@ export interface MapLegendProps {
    * 범례 표시 타입입니다.
    * 'bar': 연속된 색상 막대 형태로 표시합니다.
    * 'circle': 개별 항목을 원형과 텍스트로 표시합니다.
+   * 'marine': KOAST 해양기상 공통 범례(유의파고·풍속·해수면온도)를 표시합니다. 데이터는 MarineLegendData 입니다.
    * @default 'bar'
    */
   legendType?: LegendType;

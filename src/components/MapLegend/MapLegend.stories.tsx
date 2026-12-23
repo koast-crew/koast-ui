@@ -147,6 +147,28 @@ export const BarLegend: Story = {
 };
 
 /**
+ * KOAST 해양기상 공통 범례 예시입니다. 색과 구간은 scale 이 정합니다.
+ */
+export const MarineLegend: Story = {
+  args: {
+    open: true,
+    selectedLayerId: 'hs',
+    toolbarButtons: [
+      { id: 'hs', label: '유의파고' },
+      { id: 'wind', label: '풍속' },
+      { id: 'sst', label: '해수면온도' },
+    ],
+    legendData: {
+      hs: { scale: 'waveHeight', description: '풍랑특보 기준 3m·5m 반영' },
+      wind: { scale: 'windSpeed' },
+      sst: { scale: 'seaSurfaceTemperature' },
+    },
+    legendType: 'marine',
+    onClose: () => {},
+  },
+};
+
+/**
  * 개별 범례 항목 표시 범례 예시입니다.
  */
 

@@ -11,6 +11,7 @@
 - [ControlGroup](./controlgroup.md)
 - [IconButton](./iconbutton.md)
 - [Label](./label.md)
+- [Legend](./legend.md)
 - [Link](./link.md)
 - [MapLegend](./maplegend.md)
 - [Modal](./modal.md)
